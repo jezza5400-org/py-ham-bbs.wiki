@@ -22,11 +22,64 @@ Other repos:
 - hamlib (Arch-linux)
 - libhamlib-utils (Debian/Ubuntu)
 
+## Install Hamlib
+
+To see if your radio is supported visit: [Hamlib Supported Radios](https://github.com/Hamlib/Hamlib/wiki/Supported-Radios)
+
+Install dependencies (debian):
+
+```bash
+sudo apt install -y libtool autoconf automake pkg-config
+```
+
+Install dependencies (Arch):
+
+```bash
+yay -S base-devel libusb
+```
+
+<details>
+
+<summary>Automatic install (Usually older version)</summary>
+
+On Arch-linux:
+
+```bash
+yay -S hamlib
+```
+
+On Debian/Ubuntu:
+
+```bash
+sudo apt install -y libhamlib-utils
+```
+
+</details>
+
+<details>
+
+<summary>Build latest version yourself</summary>
+
+Clone the Hamlib repo and build/install:
+
+```bash
+cd ~
+git clone --depth 1 https://github.com/Hamlib/Hamlib.git
+cd Hamlib
+mkdir build && cd build
+cmake ..
+make -j$(nproc)
+sudo make install
+sudo ldconfig
+```
+
+</details>
+
 ## Install Dire Wolf
 
 <details>
 
-<summary>Automatically install (Usually older version)</summary>
+<summary>Automatic install (Usually older version)</summary>
 
 On Debian / Ubuntu / Raspbian / Raspberry Pi OS:
 
@@ -148,29 +201,6 @@ sudo ldconfig
 ```
 
 </details>
-
-## Install Hamlib
-
-To see if your radio is supported visit: [Hamlib Supported Radios](https://github.com/Hamlib/Hamlib/wiki/Supported-Radios)
-
-Install dependencies (debian):
-
-```bash
-sudo apt install -y libtool autoconf automake pkg-config
-```
-
-Clone the Hamlib repo and build/install:
-
-```bash
-cd ~
-git clone --depth 1 https://github.com/Hamlib/Hamlib.git
-cd Hamlib
-mkdir build && cd build
-cmake ..
-make -j$(nproc)
-sudo make install
-sudo ldconfig
-```
 
 ## Get configs and code
 
