@@ -23,6 +23,17 @@ Other repos:
 - hamlib (Arch)
 - libhamlib-utils (Debian/Ubuntu)
 
+## Install yay
+
+AUR helper install:
+
+```bash
+sudo pacman -S --needed git base-devel
+git clone https://aur.archlinux.org/yay.git
+cd yay
+makepkg -si
+```
+
 ## Install Hamlib
 
 To see if your radio is supported visit: [Hamlib Supported Radios](https://github.com/Hamlib/Hamlib/wiki/Supported-Radios)
