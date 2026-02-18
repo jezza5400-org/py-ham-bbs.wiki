@@ -50,7 +50,7 @@ sudo apt install libhamlib-utils
 On Arch:
 
 ```bash
-yay -S --needed --noconfirm hamlib
+sudo pacman -S --needed --noconfirm hamlib
 ```
 
 <details>
