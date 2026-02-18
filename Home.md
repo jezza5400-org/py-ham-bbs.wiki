@@ -50,7 +50,7 @@ sudo apt install libhamlib-utils
 On Arch:
 
 ```bash
-yay -S --needed hamlib
+yay -S --needed --noconfirm hamlib
 ```
 
 <details>
@@ -66,7 +66,7 @@ sudo apt install -y wget build-essential
 Install build deps (Arch):
 
 ```bash
-yay -S --needed wget base-devel
+yay -S --needed --noconfirm wget base-devel
 ```
 
 Download the latest official Hamlib [release](https://github.com/Hamlib/Hamlib/releases):
@@ -114,7 +114,7 @@ Or on Arch:
 ```bash
 yay -Syyu
 yay -Ss direwolf
-yay -S --needed direwolf
+yay -S --needed --noconfirm direwolf
 ```
 
 </details>
@@ -132,7 +132,7 @@ sudo apt install -y git gcc g++ make cmake libasound2-dev libudev-dev libavahi-c
 Or on Arch:
 
 ```bash
-yay -S --needed git gcc make cmake alsa-lib systemd-libs avahi pkgconf
+yay -S --needed --noconfirm git gcc make cmake alsa-lib systemd-libs avahi pkgconf
 ```
 
 Clone repo, then build and install:
@@ -175,7 +175,7 @@ sudo apt install -y ax25-tools ax25-apps
 Or on Arch:
 
 ```bash
-yay -S --needed ax25-tools ax25-apps
+yay -S --needed --noconfirm ax25-tools ax25-apps
 ```
 
 Edit `/etc/ax25/axports` to define your radio port.
