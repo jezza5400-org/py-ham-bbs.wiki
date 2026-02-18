@@ -89,7 +89,7 @@ sudo ldconfig
 
 <summary>Automatic install (Usually older version)</summary>
 
-On Debian / Ubuntu / Raspbian / Raspberry Pi OS:
+On Debian/Ubuntu:
 
 ```bash
 sudo apt-get update
@@ -111,7 +111,7 @@ yay -S direwolf
 
 <summary>Build latest version yourself</summary>
 
-On Debian / Ubuntu / Raspbian / Raspberry Pi OS:
+On Debian/Ubuntu:
 
 ```bash
 sudo apt install -y git gcc g++ make cmake libasound2-dev libudev-dev libavahi-client-dev
@@ -142,80 +142,31 @@ sudo ldconfig
 
 Groups:
 
-- dialout &rarr; serial ports on Debian/Ubuntu/Fedora
+- dialout &rarr; serial ports on Debian/Ubuntu
 - uucp &rarr; serial ports on Arch
-- plugdev &rarr; older distros for hotplug devices
 - audio &rarr; standard audio group
 
 ```bash
-sudo usermod -aG dialout,uucp,plugdev,audio $USER
+sudo usermod -aG dialout,uucp,audio $USER
 ```
 
 Then logout and log back in for changes to take effect.
 
 ## Install AX.25
 
-On Debian / Ubuntu / Raspbian / Raspberry Pi OS:
+On Debian/Ubuntu:
 
 ```bash
-sudo apt update
 sudo apt install -y libax25 ax25-tools ax25-apps
 ```
 
-On Fedora:
+Or on Arch:
 
 ```bash
-sudo dnf install libax25 ax25-tools ax25-apps
+yay -S libax25 ax25-tools ax25-apps
 ```
 
-<details>
-
-<summary>On CentOS / RHEL / Rocky / AlmaLinux (difficult)</summary>
-
-1. Install build dependencies
-
-```bash
-sudo dnf groupinstall "Development Tools"
-sudo dnf install ncurses-devel git automake autoconf libtool
-```
-
-2. Build and install libax25
-
-```bash
-git clone https://github.com/ve7fet/libax25
-cd libax25
-./autogen.sh
-./configure
-make -j$(nproc)
-sudo make install
-sudo ldconfig
-```
-
-3. Build and install ax25-tools
-
-```bash
-git clone https://github.com/ve7fet/ax25-tools
-cd ax25-tools
-./autogen.sh
-./configure
-make -j$(nproc)
-sudo make install
-sudo ldconfig
-```
-
-4. Build and install ax25-apps
-
-```bash
-git clone https://github.com/ve7fet/ax25-apps
-cd ax25-apps
-./autogen.sh
-./configure
-make -j$(nproc)
-sudo make install
-sudo ldconfig
-```
-
-</details>
+Edit `/etc/ax25/axports` to define your radio port.
 
 ## Get configs and code
 
