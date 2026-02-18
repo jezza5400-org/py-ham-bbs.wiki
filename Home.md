@@ -7,6 +7,7 @@ Other repos:
 ## Required software
 
 - git
+- wget
 - cmake
 - make
 - gcc
@@ -19,55 +20,62 @@ Other repos:
 - libax25
 - ax25-tools
 - ax25-apps
-- hamlib (Arch-linux)
+- hamlib (Arch)
 - libhamlib-utils (Debian/Ubuntu)
 
 ## Install Hamlib
 
 To see if your radio is supported visit: [Hamlib Supported Radios](https://github.com/Hamlib/Hamlib/wiki/Supported-Radios)
 
-Install dependencies (debian):
+Install using package manager (Usually older version):
+
+On Debian/Ubuntu:
 
 ```bash
-sudo apt install -y libtool autoconf automake pkg-config
+sudo apt install libhamlib-utils
 ```
 
-Install dependencies (Arch):
-
-```bash
-yay -S base-devel libusb
-```
-
-<details>
-
-<summary>Automatic install (Usually older version)</summary>
-
-On Arch-linux:
+On Arch:
 
 ```bash
 yay -S hamlib
 ```
 
-On Debian/Ubuntu:
-
-```bash
-sudo apt install -y libhamlib-utils
-```
-
-</details>
-
 <details>
 
-<summary>Build latest version yourself</summary>
+<summary>Or build latest version yourself</summary>
 
-Clone the Hamlib repo and build/install:
+Install build deps (Debian/Ubuntu):
 
 ```bash
-cd ~
-git clone --depth 1 https://github.com/Hamlib/Hamlib.git
-cd Hamlib
-mkdir build && cd build
-cmake ..
+sudo apt install -y wget build-essential
+```
+
+Install build deps (Arch):
+
+```bash
+yay -S wget base-devel
+```
+
+Download the latest official Hamlib [release](https://github.com/Hamlib/Hamlib/releases):
+
+E.g. version 4.7.0:
+
+```bash
+wget https://github.com/Hamlib/Hamlib/releases/download/4.7.0/hamlib-4.7.0.tar.gz
+```
+
+Extract and cd:
+
+```bash
+tar xf hamlib-4.7.0.tar.gz
+cd hamlib-4.7.0
+```
+
+build & install:
+
+```bash
+./configure
 make -j$(nproc)
 sudo make install
 sudo ldconfig
@@ -89,12 +97,12 @@ apt-cache showpkg direwolf
 sudo apt-get install direwolf
 ```
 
-Or on Red Hat / Fedora / CentOS:
+Or on Arch:
 
 ```bash
-sudo yum check-update
-sudo yum list direwolf
-sudo yum install direwolf
+yay -Syyu
+yay -Ss direwolf
+yay -S direwolf
 ```
 
 </details>
@@ -109,10 +117,10 @@ On Debian / Ubuntu / Raspbian / Raspberry Pi OS:
 sudo apt install -y git gcc g++ make cmake libasound2-dev libudev-dev libavahi-client-dev
 ```
 
-Or on Red Hat / Fedora / CentOS:
+Or on Arch:
 
 ```bash
-sudo yum install -y git gcc gcc-c++ make alsa-lib-devel libudev-devel avahi-devel
+yay -S git gcc make cmake alsa-lib systemd-libs avahi
 ```
 
 Clone repo, then build and install:
@@ -132,8 +140,15 @@ sudo ldconfig
 
 ## Add to usergroups:
 
+Groups:
+
+- dialout &rarr; serial ports on Debian/Ubuntu/Fedora
+- uucp &rarr; serial ports on Arch
+- plugdev &rarr; older distros for hotplug devices
+- audio &rarr; standard audio group
+
 ```bash
-sudo usermod -aG dialout,pulse-access,audio,plugdev $USER
+sudo usermod -aG dialout,uucp,plugdev,audio $USER
 ```
 
 Then logout and log back in for changes to take effect.
