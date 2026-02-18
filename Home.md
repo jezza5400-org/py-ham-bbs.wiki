@@ -148,6 +148,36 @@ sudo make install
 sudo ldconfig
 ```
 
+<details>
+
+<summary>HELP: direwolf complains about not finding libham</summary>
+
+1. Make sure Hamlib installed to /usr/local/lib (default for source builds)
+
+Check where the library actually is:
+
+```bash
+find /usr/local -name "libhamlib.so*"
+```
+
+If it’s in /usr/local/lib, continue.
+
+2. Add /usr/local/lib to the dynamic linker path (if not already)
+
+Create a config file:
+
+```bash
+echo "/usr/local/lib" | sudo tee /etc/ld.so.conf.d/hamlib.conf
+```
+
+3. Refresh the linker cache
+
+```bash
+sudo ldconfig
+```
+
+</details>
+
 </details>
 
 ## Add to usergroups:
