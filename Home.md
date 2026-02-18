@@ -95,7 +95,7 @@ sudo ldconfig
 
 </details>
 
-## Install Dire Wolf
+## Install DireWolf
 
 <details>
 
