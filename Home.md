@@ -1,8 +1,9 @@
 # Welcome to the py-ham-bbs wiki!
 
 Other repos:
-- [Dire Wolf](https://github.com/wb2osz/direwolf)
+
 - [Hamlib](https://github.com/Hamlib/Hamlib)
+- [DireWolf](https://github.com/wb2osz/direwolf)
 
 ## Required software
 
