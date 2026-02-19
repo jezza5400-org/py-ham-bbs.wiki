@@ -29,7 +29,7 @@ Other repos:
 AUR helper install:
 
 ```bash
-sudo pacman -S --needed --noconfirm git base-devel
+sudo pacman -S --needed git base-devel
 git clone https://aur.archlinux.org/yay.git
 cd yay
 makepkg -si
@@ -50,7 +50,7 @@ sudo apt install libhamlib-utils
 On Arch:
 
 ```bash
-sudo pacman -S --needed --noconfirm hamlib
+sudo pacman -S --needed hamlib
 ```
 
 <details>
@@ -60,13 +60,13 @@ sudo pacman -S --needed --noconfirm hamlib
 Install build deps (Debian/Ubuntu):
 
 ```bash
-sudo apt install -y wget build-essential
+sudo apt install wget build-essential
 ```
 
 Install build deps (Arch):
 
 ```bash
-sudo pacman -S --needed --noconfirm wget base-devel
+sudo pacman -S --needed wget base-devel
 ```
 
 Download the latest official Hamlib [release](https://github.com/Hamlib/Hamlib/releases):
@@ -104,17 +104,17 @@ sudo ldconfig
 On Debian/Ubuntu:
 
 ```bash
-sudo apt-get update
+sudo apt update
 apt-cache showpkg direwolf
-sudo apt-get install direwolf
+sudo apt install direwolf
 ```
 
 Or on Arch:
 
 ```bash
-yay -Syyu
+yay -Syu
 yay -Ss direwolf
-yay -S --needed --noconfirm direwolf
+yay -S --needed direwolf
 ```
 
 </details>
@@ -126,20 +126,20 @@ yay -S --needed --noconfirm direwolf
 On Debian/Ubuntu:
 
 ```bash
-sudo apt install -y git gcc g++ make cmake libasound2-dev libudev-dev libavahi-client-dev pkg-config
+sudo apt install git gcc g++ make cmake libasound2-dev libudev-dev libavahi-client-dev pkg-config
 ```
 
 Or on Arch:
 
 ```bash
-sudo pacman -S --needed --noconfirm git gcc make cmake alsa-lib systemd-libs avahi pkgconf
+sudo pacman -S --needed git gcc make cmake alsa-lib systemd-libs avahi pkgconf
 ```
 
 Clone repo, then build and install:
 
 ```bash
 cd ~
-git clone --depth 1 --branch dev https://www.github.com/wb2osz/direwolf
+git clone --depth=1 --branch=dev https://github.com/wb2osz/direwolf.git
 cd direwolf
 mkdir build && cd build
 cmake ..
@@ -189,7 +189,7 @@ Groups:
 - audio &rarr; standard audio group
 
 ```bash
-sudo usermod -aG dialout,uucp,audio $USER
+sudo usermod -aG dialout,uucp,audio "$USER"
 ```
 
 Then logout and log back in for changes to take effect.
@@ -199,13 +199,13 @@ Then logout and log back in for changes to take effect.
 On Debian/Ubuntu:
 
 ```bash
-sudo apt install -y ax25-tools ax25-apps
+sudo apt install ax25-tools ax25-apps
 ```
 
 Or on Arch:
 
 ```bash
-yay -S --needed --noconfirm ax25-tools ax25-apps
+yay -S --needed ax25-tools ax25-apps
 ```
 
 Edit `/etc/ax25/axports` to define your radio port.
@@ -214,8 +214,8 @@ Edit `/etc/ax25/axports` to define your radio port.
 
 Clone this repo:
 
-```
-git clone --depth 1 https://github.com/jezza5400-org/py-ham-bbs.git
+```bash
+git clone --depth=1 https://github.com/jezza5400-org/py-ham-bbs.git
 ```
 
 ...
