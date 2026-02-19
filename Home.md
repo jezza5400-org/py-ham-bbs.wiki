@@ -66,7 +66,7 @@ sudo apt install -y wget build-essential
 Install build deps (Arch):
 
 ```bash
-yay -S --needed --noconfirm wget base-devel
+sudo pacman -S --needed --noconfirm wget base-devel
 ```
 
 Download the latest official Hamlib [release](https://github.com/Hamlib/Hamlib/releases):
@@ -132,7 +132,7 @@ sudo apt install -y git gcc g++ make cmake libasound2-dev libudev-dev libavahi-c
 Or on Arch:
 
 ```bash
-yay -S --needed --noconfirm git gcc make cmake alsa-lib systemd-libs avahi pkgconf
+sudo pacman -S --needed --noconfirm git gcc make cmake alsa-lib systemd-libs avahi pkgconf
 ```
 
 Clone repo, then build and install:
