@@ -5,36 +5,6 @@ Other repos:
 - [Hamlib](https://github.com/Hamlib/Hamlib)
 - [DireWolf](https://github.com/wb2osz/direwolf)
 
-## Required software
-
-- git
-- wget
-- cmake
-- make
-- gcc
-- g++
-- libasound2-dev
-- libudev-dev
-- libavahi-client-dev
-- alsa-utils
-- direwolf
-- libax25
-- ax25-tools
-- ax25-apps
-- hamlib (Arch)
-- libhamlib-utils (Debian/Ubuntu)
-
-## Install yay
-
-AUR helper install:
-
-```bash
-sudo pacman -S --needed git base-devel
-git clone https://aur.archlinux.org/yay.git
-cd yay
-makepkg -si
-```
-
 ## Install Hamlib
 
 To see if your radio is supported visit: [Hamlib Supported Radios](https://github.com/Hamlib/Hamlib/wiki/Supported-Radios)
@@ -97,10 +67,6 @@ sudo ldconfig
 
 ## Install DireWolf
 
-<details>
-
-<summary>Automatic install (Usually older version)</summary>
-
 On Debian/Ubuntu:
 
 ```bash
@@ -111,13 +77,26 @@ sudo apt install direwolf
 
 Or on Arch:
 
+<details>
+
+<summary>Install yay</summary>
+
+AUR helper install:
+
+```bash
+sudo pacman -S --needed git base-devel
+git clone https://aur.archlinux.org/yay.git
+cd yay
+makepkg -si
+```
+
+</details>
+
 ```bash
 yay -Syu
 yay -Ss direwolf
 yay -S --needed direwolf
 ```
-
-</details>
 
 <details>
 
