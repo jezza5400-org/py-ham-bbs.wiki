@@ -65,6 +65,40 @@ sudo ldconfig
 
 </details>
 
+<details>
+
+<summary>Test rigctl</summary>
+
+Find your radio model id (take note of the first number):
+
+```bash
+rigctl -l | grep -i <radio name>
+```
+
+E.g. for the Icom IC-705
+
+```bash
+rigctl -l | grep -i IC-705
+```
+
+Returns (3085):
+
+```bash
+3085  Icom                   IC-705                  20250517.11     Stable      RIG_MODEL_IC705
+```
+
+Then connect using the model id, port (found in /dev) and relevant speed.
+
+E.g:
+
+```bash
+rigctl --model=3085 -r /dev/ttyACM0 -s 115200
+```
+
+Then type `f` and press enter and it should show the frequency your radio is set to.
+
+</details>
+
 ## Install DireWolf
 
 On Debian/Ubuntu:
