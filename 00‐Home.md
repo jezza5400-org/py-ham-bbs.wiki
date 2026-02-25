@@ -23,3 +23,5 @@ flowchart LR
 	RIG <--"Serial: CI-V"--> RADIO["IC-705 Radio"]
 	DW <--"USB (soundcard)"--> RADIO
 ```
+
+Direwolf is only being used a software modem that turns KISS‑encoded AX.25 bytes/frames from the Python script into AFSK/FSK audio for the radio and turns received audio from the radio back into KISS‑encoded AX.25 bytes for the Python script. Rigctld controls the PTT on/off and setting/getting of frequencies/modes/etc.
