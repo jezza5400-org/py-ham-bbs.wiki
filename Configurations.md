@@ -1,5 +1,3 @@
-# Configurations
-
 ## Get configs and code
 
 Clone this repo:
