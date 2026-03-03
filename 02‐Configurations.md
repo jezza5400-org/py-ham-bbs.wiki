@@ -21,3 +21,9 @@ Start direwolf with a serial console:
 ```bash
 direwolf -p
 ```
+
+Prevent direwolf complaining about APRS (we are not using it):
+
+```bash
+direwolf -q d
+```
