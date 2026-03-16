@@ -1,5 +1,5 @@
 Useful References
-=======================
+=================
 
 AX.25
 -----
@@ -12,6 +12,24 @@ AX.25
 
 Kiss
 ----
+
+**1. Make AX.25 frame**
+
+Direwolf expects:
+
+- Destination (7 bytes)
+- Source (7 bytes)
+- Digipeaters (optional, 7 bytes each)
+- Control (usually `0x03`)
+- PID (usually `0xF0`)
+- Info (payload)
+- **FCS optional** (Direwolf can compute it)
+
+**2. Wrap the AX.25 frame in a KISS frame**
+
+KISS format:
+
+`0xC0  0x00  <AX25_FRAME>  0xC0`
 
 Escape rules:
 
