@@ -129,9 +129,9 @@ The sensitivity of the FM receiver in the IC-705 is class-leading for a portable
 |               |                               |                   |
 | ------------- | ----------------------------- | ----------------- |
 | **Band**      | **Sensitivity (12 dB SINAD)** | **Preamp Status** |
-| 28.0–29.7 MHz | 0.5 $\mu$V                    | Preamp 1 ON       |
-| 50.0–54.0 MHz | 0.25 $\mu$V                   | Preamp 2 ON       |
-| 144/430 MHz   | 0.18 $\mu$V                   | Preamp ON         |
+| 28.0–29.7 MHz | 0.5 μV                        | Preamp 1 ON       |
+| 50.0–54.0 MHz | 0.25 μV                       | Preamp 2 ON       |
+| 144/430 MHz   | 0.18 μV                       | Preamp ON         |
 
 Technical evaluations by independent researchers have confirmed these figures, noting that the MDS (Minimum Discernible Signal) in SSB mode can be as low as -141 dBm on the 2-meter band.<sup>10</sup> This high level of sensitivity ensures that even when operating with the 5 watts of power provided by the internal BP-272 battery, the operator can receive weak data packets from distant APRS digipeaters or Winlink gateways.<sup>2</sup>
 
