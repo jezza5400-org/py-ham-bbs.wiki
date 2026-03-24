@@ -55,9 +55,9 @@ Packets use `type = Frame.Ctrl` and follow a simple channel-access protocol:
 ### Transmit
 ```
 Packet ready
-    󰘍 Wait for OK
-            └─► Clear "On Air" flag
-                    └─► Begin transmit
+     └─► Wait for OK
+               └─► Clear "On Air" flag
+                         └─► Begin transmit
 ```
 
 ### Receive
