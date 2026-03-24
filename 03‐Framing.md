@@ -1,7 +1,7 @@
 Useful References
 =================
 
-AX.25
+AX.25/KISS References
 -----
 
 [NotBlackMagic AX.25](https://notblackmagic.com/bitsnpieces/ax.25)
@@ -9,6 +9,8 @@ AX.25
 [AX.25 Demystified](https://joshuajer.red/blog/2023-01-04-APRS-and-ax25)
 
 [DeepWiki AX.25](https://deepwiki.com/jgromes/RadioLib/3.2-ax.25-and-aprs)
+
+[KISS Standard](https://www.ax25.net/kiss.aspx)
 
 Kiss
 ----
