@@ -1,4 +1,4 @@
-# RadioLib — Overview (WebSocket wrapper)
+# Overview (WebSocket wrapper)
 
 ## Purpose
 
