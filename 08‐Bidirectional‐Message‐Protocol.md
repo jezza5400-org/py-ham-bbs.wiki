@@ -1,4 +1,33 @@
-# WebSocket Message Protocol
+# WebSocket Message Protocol - Planed subset for use
+
+Planed subset for use in the bidirectional message protocol. This is a simplified version of the full protocol, focusing on the core fields needed for basic message exchange and ACK handling.
+
+```json
+{
+  "type": "message",
+  "client_msg_id": "c1-0001",
+  "source": "VK3XYZ-0",
+  "destination": "VK3ABC-0",
+  "ack_required": 1,
+  "payload": "c00086a240404040609c8e664040406003f048656c6c6fC0"
+}
+```
+
+Notes: Clients MAY include `client_msg_id` for local correlation. The server assigns authoritative `id` and `timestamp` and manages message lifecycle. The `source` value is primarily used for SSID/routing and is bound to the authenticated session by the server.
+
+## Rationale
+
+- Server-generated timestamp: recorded on DB write; authoritative and non-spoofable.
+- Server-side computation: ordering and derived fields are calculated server-side; network latency doesn't affect stored timestamps.
+- Thin clients: keep clients simple; they send data; the server validates, stores, and issues ACKs.
+- De-duplication & idempotency: server persists mappings (`client_msg_id -> server_id`) and avoids duplicate processing on retries.
+- Reliable ACK handling: server can return acceptance ACKs with both ids so clients can correlate and retry safely.
+- Auditing & logging: authoritative `id` and `timestamp` make logs reliable and searchable for diagnostics and compliance.
+- Security & routing: server enforces source binding (SSID), access controls, and correct routing.
+- Scalability & flow control: central message management enables queuing, rate-limiting, and backpressure handling across workers.
+- Offline/resume support: clients can reuse `client_msg_id` after reconnecting and let the server reconcile duplicate deliveries.
+
+# WebSocket Message Protocol - General design & structure
 
 This document defines the JSON-based WebSocket protocol.
 
@@ -22,6 +51,7 @@ Every message SHOULD follow this structure (example):
 ```json
 {
   "type": "message",
+  "client_msg_id": "c1-0001",
   "id": "019d5332-1b4c-743c-9821-25ca99a09f0a",
   "timestamp": "2026-04-03T23:32:11.123456+11:00",
   "source": "VK3XYZ-0",
@@ -34,6 +64,7 @@ Every message SHOULD follow this structure (example):
 Notes:
 
 - `type`: string; one of `message`, `ack`, `control`, `error` (see Message Types).
+- `client_msg_id` (string, optional): client-local correlation id; server assigns authoritative `id` and `timestamp` and persists mapping `client_msg_id -> server_id`. Clients may use it to correlate acceptance ACKs and later status updates.
 - `id`: UUIDv7; unique per message (see Id guidance).
 - `timestamp`: ISO 8601 timestamp including timezone.
 - `source`: sender identifier; use uppercase callsign/client id (e.g. `VK3XYZ-0`).
@@ -107,9 +138,9 @@ Notes:
 
 - `ack_required` (integer): requested ACK behavior. Enumerated values:
 
-  - `0` — no ACK required (fire-and-forget)
-  - `1` — ACK required from the primary destination (single-recipient)
-  - `2` — ACK required from all recipients (e.g., group/broadcast where each recipient should ACK)
+  - `0` - no ACK required (fire-and-forget)
+  - `1` - ACK required from the primary destination (single-recipient)
+  - `2` - ACK required from all recipients (e.g., group/broadcast where each recipient should ACK)
 
   Higher or alternate semantics may be added later; Unknown numeric values MUST be treated as 0.
 
@@ -118,13 +149,20 @@ Notes:
   - For `type == "message"`: hex byte string. Example: `c00086...c0` (FEND bytes included).
   - For all other types: a JSON object with structured fields (see Message Types examples).
 
+  - `client_msg_id` (string, optional): client-local correlation id for matching local state to server responses. The server assigns the authoritative `id` and `timestamp` and persists the mapping `client_msg_id -> server_id`.
+
+## Security notes (brief)
+
+- Bind `source` to an authenticated session (TLS + token). Server `timestamp` is authoritative. Treat `client_msg_id` as advisory only.
+
 ## Message Types and examples
 
-1) `message` — application/AX.25 payload (KISS-wrapped)
+1) `message` - application/AX.25 payload (KISS-wrapped)
 
 ```json
 {
   "type": "message",
+  "client_msg_id": "c1-0001",
   "id": "019d5332-1b4c-743c-9821-25ca99a09f0a",
   "timestamp": "2026-04-03T23:32:11.123456+11:00",
   "source": "VK3XYZ-0",
@@ -136,7 +174,7 @@ Notes:
 
 Notes: the `payload` string is the raw KISS frame bytes (hex), including leading/trailing `C0` FEND bytes. The receiver should parse the hex into bytes and pass to the KISS/AX.25 handler.
 
-2) `ack` — acknowledgment of a previous message
+2) `ack` - acknowledgment of a previous message
 
 ```json
 {
@@ -148,6 +186,7 @@ Notes: the `payload` string is the raw KISS frame bytes (hex), including leading
   "ack_required": 0,
   "payload": {
     "ack_for": "019d5332-1b4c-743c-9821-25ca99a09f0a",
+    "client_msg_id": "c1-0001",
     "status": "received"
   }
 }
@@ -155,11 +194,12 @@ Notes: the `payload` string is the raw KISS frame bytes (hex), including leading
 
 Rules: `payload.ack_for` MUST contain the original message `id`. `status` values: `received`, `processed`, `failed` (extend as needed).
 
-3) `control` — login/config/ping/etc.
+3) `control` - login/config/ping/etc.
 
 ```json
 {
   "type": "control",
+  "client_msg_id": "c1-0001",
   "id": "019d5344-7dd0-760a-990e-80cfaf7cfb28",
   "timestamp": "2026-04-03T23:32:11.123456+11:00",
   "source": "VK3XYZ-0",
@@ -172,11 +212,12 @@ Rules: `payload.ack_for` MUST contain the original message `id`. `status` values
 }
 ```
 
-4) `error` — protocol or processing error
+4) `error` - protocol or processing error
 
 ```json
 {
   "type": "error",
+  "client_msg_id": "c1-0001",
   "id": "019d5346-b677-7336-9a99-8a9b6439e806",
   "timestamp": "2026-04-03T23:32:11.123456+11:00",
   "source": "VK3XYZ-0",
@@ -184,7 +225,7 @@ Rules: `payload.ack_for` MUST contain the original message `id`. `status` values
   "ack_required": 0,
   "payload": {
     "subtype": "protocol",
-    "content": { "message": "Invalid message format", "original_id": "019d5332-1b4c-..." }
+    "content": { "message": "Invalid message format", "original_id": "019d5332-1b4c-...", "original_client_msg_id": "c1-0001" }
   }
 }
 ```
