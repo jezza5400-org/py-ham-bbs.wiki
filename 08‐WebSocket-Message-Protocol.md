@@ -1,6 +1,6 @@
 # WebSocket Message Protocol
 
-This document defines the JSON-based WebSocket protocol used between students and the Python wrapper in `py-ham-bbs`.
+This document defines the JSON-based WebSocket protocol.
 
 Goals:
 
