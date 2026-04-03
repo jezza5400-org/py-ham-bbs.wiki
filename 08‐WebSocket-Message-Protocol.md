@@ -47,6 +47,8 @@ Notes:
 
 - `id` (string): globally-unique identifier for this message. UUIDv7 because it is time-ordered and collision-resistant. Example form: `019d5332-1b4c-743c-9821-25ca99a09f0a`.
 
+<img alt="uuid-v7" src="https://github.com/user-attachments/assets/e33ef139-9173-4f39-a4bf-f8bb72ad3974" />
+
   Generation examples:
 
   - Python:
