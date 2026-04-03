@@ -1,0 +1,204 @@
+# WebSocket Message Protocol
+
+This document defines the JSON-based WebSocket protocol used between students and the Python wrapper in `py-ham-bbs`.
+
+Goals:
+
+- Simple and human-readable
+- Easy to implement in Python `asyncio` + `websockets`
+- Supports both python 3.14.x and 3.13.x
+- Support optional ACKs
+
+## Overview
+
+All application data sent over the WebSocket is a single JSON object per frame (text WebSocket frames, UTF-8 encoded).
+
+The canonical structure for a message is intentionally small and consistent across types. Fields are designed for easy routing, deduplication, and optional ACK handling.
+
+## Canonical message structure
+
+Every message SHOULD follow this structure (example):
+
+```json
+{
+  "type": "message",
+  "id": "019d5332-1b4c-743c-9821-25ca99a09f0a",
+  "timestamp": "2026-04-03T23:32:11.123456+11:00",
+  "source": "VK3XYZ-0",
+  "destination": "VK3ABC-0",
+  "ack_required": 0,
+  "payload": "c00086a240404040609c8e664040406003f048656c6c6fC0"
+}
+```
+
+Notes:
+
+- `type`: string; one of `message`, `ack`, `control`, `error` (see Message Types).
+- `id`: UUIDv7; unique per message (see Id guidance).
+- `timestamp`: ISO 8601 timestamp including timezone.
+- `source`: sender identifier; use uppercase callsign/client id (e.g. `VK3XYZ-0`).
+- `destination`: receiver identifier; uppercase (e.g. `VK3ABC-0`).
+- `ack_required`: integer flag controlling ACK behavior (see below).
+- `payload`: application data. For `type == "message"` this is the hex byte string; for `ack`/`control`/`error` it is a JSON object.
+
+## Fields (details)
+
+- `type` (string): one of `message`, `ack`, `control`, `error`.
+
+- `id` (string): globally-unique identifier for this message. UUIDv7 because it is time-ordered and collision-resistant. Example form: `019d5332-1b4c-743c-9821-25ca99a09f0a`.
+
+  Generation examples:
+
+  - Python:
+
+    ```python
+    from uuid import uuid7
+    print(uuid7())
+    ```
+
+  - Node.js:
+
+    ```js
+    import { v7 as uuidv7 } from 'uuid';
+    console.log(uuidv7());
+    ```
+
+  Note for Python versions < 3.14: the standard library does not include UUIDv7. Install the backport package `uuid-v7` from PyPI:
+
+  ```bash
+  pip install uuid-v7
+  ```
+
+- `timestamp` (string): ISO 8601 timestamp including timezone. Although UUIDv7 provides time-ordering, an explicit ISO 8601 timestamp is included for human readability, timezone clarity, and simpler logging/debugging.
+
+  Generation examples:
+
+  - Python:
+
+    ```python
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    print(datetime.now(ZoneInfo("Australia/Melbourne")).isoformat())
+    ```
+
+  - Node.js:
+
+    ```js
+    const now = new Date();
+    const offset = -now.getTimezoneOffset();
+    const diff = offset >= 0 ? '+' : '-';
+    const pad = (num) => String(num).padStart(2, '0');
+    const localISO = now.getFullYear() +
+      '-' + pad(now.getMonth() + 1) +
+      '-' + pad(now.getDate()) +
+      'T' + pad(now.getHours()) +
+      ':' + pad(now.getMinutes()) +
+      ':' + pad(now.getSeconds()) +
+      diff + pad(Math.floor(Math.abs(offset) / 60)) +
+      ':' + pad(Math.abs(offset) % 60);
+    console.log(localISO);
+    ```
+
+- `source` (string): sender id. Uppercase, e.g. `VK3XYZ-0`.
+
+- `destination` (string): receiver id. Uppercase, e.g. `VK3XYZ-0`.
+
+- `ack_required` (integer): requested ACK behavior. Enumerated values:
+
+  - `0` — no ACK required (fire-and-forget)
+  - `1` — ACK required from the primary destination (single-recipient)
+  - `2` — ACK required from all recipients (e.g., group/broadcast where each recipient should ACK)
+
+  Higher or alternate semantics may be added later; Unknown numeric values MUST be treated as 0.
+
+- `payload` (string or object):
+
+  - For `type == "message"`: hex byte string. Example: `c00086...c0` (FEND bytes included).
+  - For all other types: a JSON object with structured fields (see Message Types examples).
+
+## Message Types and examples
+
+1) `message` — application/AX.25 payload (KISS-wrapped)
+
+```json
+{
+  "type": "message",
+  "id": "019d5332-1b4c-743c-9821-25ca99a09f0a",
+  "timestamp": "2026-04-03T23:32:11.123456+11:00",
+  "source": "VK3XYZ-0",
+  "destination": "VK3ABC-0",
+  "ack_required": 1,
+  "payload": "c00086a240404040609c8e664040406003f048656c6c6fC0"
+}
+```
+
+Notes: the `payload` string is the raw KISS frame bytes (hex), including leading/trailing `C0` FEND bytes. The receiver should parse the hex into bytes and pass to the KISS/AX.25 handler.
+
+2) `ack` — acknowledgment of a previous message
+
+```json
+{
+  "type": "ack",
+  "id": "019d5343-1ffe-70ae-ba1e-45030756a21a",
+  "timestamp": "2026-04-03T23:32:11.123456+11:00",
+  "source": "VK3ABC-0",
+  "destination": "VK3XYZ-0",
+  "ack_required": 0,
+  "payload": {
+    "ack_for": "019d5332-1b4c-743c-9821-25ca99a09f0a",
+    "status": "received"
+  }
+}
+```
+
+Rules: `payload.ack_for` MUST contain the original message `id`. `status` values: `received`, `processed`, `failed` (extend as needed).
+
+3) `control` — login/config/ping/etc.
+
+```json
+{
+  "type": "control",
+  "id": "019d5344-7dd0-760a-990e-80cfaf7cfb28",
+  "timestamp": "2026-04-03T23:32:11.123456+11:00",
+  "source": "VK3XYZ-0",
+  "destination": "VK3ABC-0",
+  "ack_required": 0,
+  "payload": {
+    "subtype": "rigctl_query",
+    "content": { "callsign": "VK3XYZ-0", "query": "f" }
+  }
+}
+```
+
+4) `error` — protocol or processing error
+
+```json
+{
+  "type": "error",
+  "id": "019d5346-b677-7336-9a99-8a9b6439e806",
+  "timestamp": "2026-04-03T23:32:11.123456+11:00",
+  "source": "VK3XYZ-0",
+  "destination": "VK3ABC-0",
+  "ack_required": 0,
+  "payload": {
+    "subtype": "protocol",
+    "content": { "message": "Invalid message format", "original_id": "019d5332-1b4c-..." }
+  }
+}
+```
+
+## Payload encoding (KISS / AX.25)
+
+- The KISS-wrapped AX.25 frame for `message` payloads is represented as a hex byte string (e.g., `c00086...c0`).
+- Receivers should convert the hex string back into raw bytes and feed into the KISS/AX.25 decoder.
+
+## Implementation notes
+
+- All frames MUST be valid JSON objects.
+- Unknown top-level fields MUST be ignored to allow forward compatibility.
+- When `ack_required` is non-zero, receivers MUST send an appropriate `ack` message per the semantics above.
+- Use UUIDv7 for `id`; from third party if unavailable as a standard library function.
+
+## Error handling
+
+- If a message is malformed, the wrapper SHOULD respond with an `error` message (see example) and MUST include the original `id` in the payload.
