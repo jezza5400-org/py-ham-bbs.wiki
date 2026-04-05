@@ -117,19 +117,8 @@ Notes:
   - Node.js:
 
     ```js
-    const now = new Date();
-    const offset = -now.getTimezoneOffset();
-    const diff = offset >= 0 ? '+' : '-';
-    const pad = (num) => String(num).padStart(2, '0');
-    const localISO = now.getFullYear() +
-      '-' + pad(now.getMonth() + 1) +
-      '-' + pad(now.getDate()) +
-      'T' + pad(now.getHours()) +
-      ':' + pad(now.getMinutes()) +
-      ':' + pad(now.getSeconds()) +
-      diff + pad(Math.floor(Math.abs(offset) / 60)) +
-      ':' + pad(Math.abs(offset) % 60);
-    console.log(localISO);
+    import { DateTime } from "luxon";
+    console.log(DateTime.now().setZone("Australia/Melbourne").toISO());
     ```
 
 - `source` (string): sender id. Uppercase, e.g. `VK3XYZ-0`.
