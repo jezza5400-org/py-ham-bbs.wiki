@@ -17,12 +17,12 @@ While in the Connect menu, double-check the USB Serial Port settings so CI-V and
 Plug in the radio and confirm which device node the GPS uses:
 
 - Check kernel messages:
-  - dmesg | grep -i tty
-  - journalctl -k | grep -i cdc_acm
+  - `dmesg | grep -i tty`
+  - `journalctl -k | grep -i cdc_acm`
 - List probable device nodes:
-  - ls /dev/ttyACM* /dev/ttyUSB*
+  - `ls /dev/ttyACM* /dev/ttyUSB*`
 - Check permissions and owner:
-  - ls -l /dev/ttyACM1
+  - `ls -l /dev/ttyACM1`
 
 If you see multiple entries, the GPS is often the higher-numbered ACM sub-port (e.g. `/dev/ttyACM1`), but confirm on your machine.
 
@@ -30,18 +30,17 @@ If you see multiple entries, the GPS is often the higher-numbered ACM sub-port (
 
 Arch Linux
 - Serial ports are managed by the `uucp` group on Arch. Add your user:
-  - sudo usermod -aG uucp $USER
+  - `sudo usermod -aG uucp $USER`
   - Log out and back in (or reboot) for the change to take effect.
 - Install gpsd:
-  - sudo pacman -S gpsd
+  - `sudo pacman -S gpsd`
 
 Debian / Ubuntu
 - Serial ports are commonly owned by group `dialout`. Add your user:
-  - sudo usermod -aG dialout $USER
+  - `sudo usermod -aG dialout $USER`
   - Log out and back in (or reboot) for the change to take effect.
 - Install gpsd and clients:
-  - sudo apt update
-  - sudo apt install -y gpsd gpsd-clients
+  - `sudo apt update && sudo apt install -y gpsd gpsd-clients`
   - (gpsd-clients contains `cgps` and `gpsmon`)
 
 Note: On some systems the relevant group can be `uucp`, `dialout`, or `plugdev`. Confirm with `ls -l /dev/ttyACM1`.
@@ -50,16 +49,16 @@ Note: On some systems the relevant group can be `uucp`, `dialout`, or `plugdev`.
 
 General test (foreground)
 - Start gpsd in the foreground pointing to your device (example `/dev/ttyACM1`):
-  - sudo gpsd -N -n /dev/ttyACM1 -F /var/run/gpsd.sock
+  - `sudo gpsd -N -n /dev/ttyACM1 -F /var/run/gpsd.sock`
   - Flags explanation: `-N` (no daemonize), `-n` (don’t wait for clients before polling)
 
 In a new terminal, run one of these viewers:
 
 - cgps — clean formatted display (time, latitude/longitude, altitude):
-  - cgps
+  - `cgps`
 
 - gpsmon — more detailed diagnostic view:
-  - gpsmon
+  - `gpsmon`
 
 cgps will show fix status (No Fix / 2D / 3D), timestamp, and coordinates in a compact UI.
 
@@ -67,7 +66,7 @@ cgps will show fix status (No Fix / 2D / 3D), timestamp, and coordinates in a co
 Debian/Ubuntu packages usually provide socket activation and an `/etc/default/gpsd` (or `/etc/default/gpsd`) config file. To enable persistent, automatic startup:
 
 - Edit `/etc/default/gpsd` and set devices/options:
-  - sudoedit /etc/default/gpsd
+  - `sudoedit /etc/default/gpsd`
   - Example contents:
     ```
     # /etc/default/gpsd
@@ -79,14 +78,14 @@ Debian/Ubuntu packages usually provide socket activation and an `/etc/default/gp
   - Save and exit.
 
 - Enable and start the gpsd socket (recommended):
-  - sudo systemctl enable --now gpsd.socket
+  - `sudo systemctl enable --now gpsd.socket`
 
 - Check status:
-  - sudo systemctl status gpsd.socket
-  - sudo systemctl status gpsd
+  - `sudo systemctl status gpsd.socket`
+  - `sudo systemctl status gpsd`
 
 If you prefer manual service start:
-  - sudo systemctl enable --now gpsd.service
+  - `sudo systemctl enable --now gpsd.service`
 
 Note: On some Debian/Ubuntu versions the config variables or file path may be slightly different; check `/lib/systemd/system/gpsd.socket` and `/etc/default/gpsd` for your release.
 
@@ -94,15 +93,15 @@ Note: On some Debian/Ubuntu versions the config variables or file path may be sl
 If you want the raw NMEA sentences (useful for debugging):
 
 - Using screen:
-  - screen /dev/ttyACM1 115200
+  - `screen /dev/ttyACM1 115200`
   - (Press Ctrl-A, then K to quit screen)
 
 - Using cat (simple, but blocking):
-  - cat /dev/ttyACM1
+  - `cat /dev/ttyACM1`
 
 - Using minicom:
-  - sudo apt install -y minicom   # or sudo pacman -S minicom
-  - minicom -D /dev/ttyACM1 -b 115200
+  - `sudo apt install -y minicom` or `sudo pacman -S --needed minicom`
+  - `minicom -D /dev/ttyACM1 -b 115200`
 
 Note: the IC-705 USB NMEA-over-CDC often uses 115200 baud, but verify and adjust if necessary. If your user is in the correct group (dialout/uucp), you may run these without sudo.
 
@@ -118,23 +117,23 @@ Note: the IC-705 USB NMEA-over-CDC often uses 115200 baud, but verify and adjust
 Arch quick checklist
 1. On IC-705: MENU → SET → Connect → USB Send/Keying → GPS Out → ON  
 2. On Arch: add user to `uucp` and re-login:
-   - sudo usermod -aG uucp $USER
+   - `sudo usermod -aG uucp $USER`
 3. Install gpsd:
-   - sudo pacman -S gpsd
+   - `sudo pacman -S gpsd`
 4. Test start:
-   - sudo gpsd -N -n /dev/ttyACM1 -F /var/run/gpsd.sock
-5. In new terminal: cgps or gpsmon
+   - `sudo gpsd -N -n /dev/ttyACM1 -F /var/run/gpsd.sock`
+5. In new terminal: `cgps` or `gpsmon`
 
 Debian/Ubuntu quick checklist
 1. On IC-705: MENU → SET → Connect → USB Send/Keying → GPS Out → ON  
 2. On Debian/Ubuntu: add user to `dialout` and re-login:
-   - sudo usermod -aG dialout $USER
+   - `sudo usermod -aG dialout $USER`
 3. Install gpsd and clients:
-   - sudo apt update && sudo apt install -y gpsd gpsd-clients
+   - `sudo apt update && sudo apt install -y gpsd gpsd-clients`
 4. Configure `/etc/default/gpsd` with DEVICES="/dev/ttyACM1" and GPSD_OPTIONS="-n"
 5. Enable socket and start:
-   - sudo systemctl enable --now gpsd.socket
-6. In new terminal: cgps or gpsmon
+   - `sudo systemctl enable --now gpsd.socket`
+6. In new terminal: `cgps` or `gpsmon`
 
 ## Notes
 - Device names may differ across distributions and kernel versions. Always confirm with `dmesg` and `ls /dev`.
