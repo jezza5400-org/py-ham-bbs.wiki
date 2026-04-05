@@ -196,7 +196,10 @@ Rules: `payload.ack_for` MUST contain the original message `id`. `status` values
   "ack_required": 0,
   "payload": {
     "subtype": "rigctl_query",
-    "content": { "callsign": "VK3XYZ-0", "query": "f" }
+    "content": {
+      "callsign": "VK3XYZ-0",
+      "query": "f"
+    }
   }
 }
 ```
@@ -214,7 +217,11 @@ Rules: `payload.ack_for` MUST contain the original message `id`. `status` values
   "ack_required": 0,
   "payload": {
     "subtype": "protocol",
-    "content": { "message": "Invalid message format", "original_id": "019d5332-1b4c-...", "original_client_msg_id": "c1-0001" }
+    "content": {
+      "message": "Invalid message format",
+      "original_id": "019d5332-1b4c-...",
+      "original_client_msg_id": "c1-0001"
+    }
   }
 }
 ```
