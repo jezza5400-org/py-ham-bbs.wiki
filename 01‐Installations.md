@@ -1,7 +1,54 @@
-## Other repos:
+# Installation Guide
 
+## Other repos
+
+- [Astral - UV](https://docs.astral.sh/uv/)
 - [Hamlib](https://github.com/Hamlib/Hamlib)
 - [DireWolf](https://github.com/wb2osz/direwolf)
+
+## Install Astral UV
+
+On Debian/Ubuntu/Arch:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Install latest python:
+
+```bash
+uv python install 3.14
+```
+
+<details>
+
+<summary>Useful UV commands</summary>
+
+List installed python versions:
+
+```bash
+uv python list
+```
+
+Install/upgrade project dependencies:
+
+```bash
+uv sync --upgrade
+```
+
+Install/upgrade project dependencies (including dev dependencies):
+
+```bash
+uv sync --upgrade --all-groups
+```
+
+Run a script using uv:
+
+```bash
+uv run <script.py>
+```
+
+</details>
 
 ## Install Hamlib
 
@@ -191,7 +238,25 @@ sudo ldconfig
 
 </details>
 
-## Add to usergroups:
+Launch direwolf without it's odd colouring:
+
+```bash
+direwolf -t 0
+```
+
+Start direwolf with a serial console:
+
+```bash
+direwolf -p
+```
+
+Prevent direwolf complaining about APRS (we are not using it):
+
+```bash
+direwolf -q d
+```
+
+## Add to usergroups
 
 Groups:
 
