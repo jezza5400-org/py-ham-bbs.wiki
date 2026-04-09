@@ -37,9 +37,9 @@ See the linked pages below for installation, protocol details, and radio-specifi
 
 Pages
 
-- [01-Installations](01-Installations): Installation and requirements (Direwolf, rigctld, Python environment).
-- [02-Framing-Tips](02-Framing-Tips): AX.25 framing, timing and reliability tips.
-- [03-Bidirectional-Message-Protocol](03-Bidirectional-Message-Protocol): Message format, acknowledgements and sequencing.
-- [04-GPS-Position-and-Time](04-GPS-Position-and-Time): GPS/time-sync and position reporting considerations.
-- [05-ICOM-IC-705-Notes](05-ICOM-IC-705-Notes): IC‑705-specific wiring, audio path and CI‑V notes.
-- [06-Control-Plans](06-Control-Plans): PTT, frequency control and collision-avoidance plans.
+- [01-Installations](https://github.com/jezza5400-org/py-ham-bbs/wiki/01%E2%80%90Installations): Installation and requirements (Direwolf, rigctld, Python environment).
+- [02-Framing Tips](https://github.com/jezza5400-org/py-ham-bbs/wiki/02%E2%80%90Framing-Tips): AX.25 framing, timing and reliability tips.
+- [03-Bidirectional Message Protocol](https://github.com/jezza5400-org/py-ham-bbs/wiki/03%E2%80%90Bidirectional-Message-Protocol): Message format, acknowledgements and sequencing.
+- [04-GPS Position and Time](https://github.com/jezza5400-org/py-ham-bbs/wiki/04%E2%80%90GPS-Position-and-Time): GPS/time-sync and position reporting considerations.
+- [05-ICOM IC-705 Notes](https://github.com/jezza5400-org/py-ham-bbs/wiki/05%E2%80%90ICOM-IC%E2%80%90705-Notes): IC‑705-specific wiring, audio path and CI‑V notes.
+- [06-Control Plans](https://github.com/jezza5400-org/py-ham-bbs/wiki/06%E2%80%90Control-Plans): PTT, frequency control and collision-avoidance plans.
