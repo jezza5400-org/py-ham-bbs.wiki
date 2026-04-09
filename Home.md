@@ -37,9 +37,9 @@ See the linked pages below for installation, protocol details, and radio-specifi
 
 Pages
 
-- [01‐Installations.md](01‐Installations.md): Installation and requirements (Direwolf, rigctld, Python environment).
-- [02‐Framing-Tips.md](02‐Framing-Tips.md): AX.25 framing, timing and reliability tips.
-- [03‐Bidirectional-Message-Protocol.md](03‐Bidirectional-Message-Protocol.md): Message format, acknowledgements and sequencing.
-- [04‐GPS-Position-and-Time.md](04‐GPS-Position-and-Time.md): GPS/time-sync and position reporting considerations.
-- [05‐ICOM-IC‐705-Notes.md](05‐ICOM-IC‐705-Notes.md): IC‑705-specific wiring, audio path and CI‑V notes.
-- [06‐Control-Plans.md](06‐Control-Plans.md): PTT, frequency control and collision-avoidance plans.
+- [01-Installations](01-Installations): Installation and requirements (Direwolf, rigctld, Python environment).
+- [02-Framing-Tips](02-Framing-Tips): AX.25 framing, timing and reliability tips.
+- [03-Bidirectional-Message-Protocol](03-Bidirectional-Message-Protocol): Message format, acknowledgements and sequencing.
+- [04-GPS-Position-and-Time](04-GPS-Position-and-Time): GPS/time-sync and position reporting considerations.
+- [05-ICOM-IC-705-Notes](05-ICOM-IC-705-Notes): IC‑705-specific wiring, audio path and CI‑V notes.
+- [06-Control-Plans](06-Control-Plans): PTT, frequency control and collision-avoidance plans.
