@@ -72,6 +72,8 @@ Notes:
 - `ack_required`: integer flag controlling ACK behavior (see below).
 - `payload`: application data. For `type == "message"` this is the hex byte string; for `ack`/`control`/`error` it is a JSON object.
 
+Note: For `type == "message"` the canonical payload is raw bytes (e.g. a Python `bytes` object like `b"…"`). Because JSON cannot carry raw binary, the `payload` field MUST be serialized as a hex string when sending over the WebSocket (for example, using `bytes.hex()` in Python). On receipt, the hex string MUST be converted back into raw bytes (for example, `bytes.fromhex()` in Python) before delivering to any KISS/AX.25 decoder.
+
 ## Fields (details)
 
 - `type` (string): one of `message`, `ack`, `control`, `error`.
@@ -135,7 +137,7 @@ Notes:
 
 - `payload` (string or object):
 
-  - For `type == "message"`: hex byte string. Example: `c00086...c0` (FEND bytes included).
+  - For `type == "message"`: hex byte string. Example: `c00086…c0` (FEND bytes included).
   - For all other types: a JSON object with structured fields (see Message Types examples).
 
   - `client_msg_id` (string, optional): client-local correlation id for matching local state to server responses. The server assigns the authoritative `id` and `timestamp` and persists the mapping `client_msg_id -> server_id`.
@@ -219,7 +221,7 @@ Rules: `payload.ack_for` MUST contain the original message `id`. `status` values
     "subtype": "protocol",
     "content": {
       "message": "Invalid message format",
-      "original_id": "019d5332-1b4c-...",
+      "original_id": "019d5332-1b4c-…",
       "original_client_msg_id": "c1-0001"
     }
   }
@@ -228,8 +230,34 @@ Rules: `payload.ack_for` MUST contain the original message `id`. `status` values
 
 ## Payload encoding (KISS / AX.25)
 
-- The KISS-wrapped AX.25 frame for `message` payloads is represented as a hex byte string (e.g., `c00086...c0`).
+- The KISS-wrapped AX.25 frame for `message` payloads is represented as a hex byte string (e.g., `c00086…c0`).
 - Receivers should convert the hex string back into raw bytes and feed into the KISS/AX.25 decoder.
+
+Examples:
+
+- Python (send):
+
+```python
+payload_bytes = b"\xC0\x00\x86…\xC0"
+payload_hex = payload_bytes.hex()  # serialize into JSON-safe string
+# send JSON with payload set to payload_hex
+```
+
+- Python (receive):
+
+```python
+payload_hex = received_json["payload"]
+payload_bytes = bytes.fromhex(payload_hex)
+# now pass payload_bytes to KISS/AX.25 decoder
+```
+
+- Node.js (receive):
+
+```js
+const payloadHex = receivedJson.payload;
+const payloadBytes = Buffer.from(payloadHex, 'hex');
+// pass payloadBytes to KISS/AX.25 decoder
+```
 
 ## Implementation notes
 
