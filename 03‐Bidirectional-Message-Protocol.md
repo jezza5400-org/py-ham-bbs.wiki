@@ -170,6 +170,7 @@ Notes: the `payload` string is the raw KISS frame bytes (hex), including leading
 ```json
 {
   "type": "ack",
+  "client_msg_id": "c1-0002",
   "id": "019d5343-1ffe-70ae-ba1e-45030756a21a",
   "timestamp": "2026-04-03T23:32:11.123456+11:00",
   "source": "VK3ABC-0",
