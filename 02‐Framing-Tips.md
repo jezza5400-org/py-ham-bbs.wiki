@@ -8,6 +8,8 @@
 
 [DeepWiki AX.25](https://deepwiki.com/jgromes/RadioLib/3.2-ax.25-and-aprs)
 
+[AX.25 Standard](https://www.ax25.net/AX25.2.2-Jul%2098-2.pdf)
+
 [KISS Standard](https://www.ax25.net/kiss.aspx)
 
 ## Make AX.25 frame
