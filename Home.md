@@ -43,3 +43,4 @@ Pages
 - [04-GPS Position and Time](https://github.com/jezza5400-org/py-ham-bbs/wiki/04%E2%80%90GPS-Position-and-Time): GPS/time-sync and position reporting considerations.
 - [05-ICOM IC-705 Notes](https://github.com/jezza5400-org/py-ham-bbs/wiki/05%E2%80%90ICOM-IC%E2%80%90705-Notes): IC‑705-specific wiring, audio path and CI‑V notes.
 - [06-Control Plans](https://github.com/jezza5400-org/py-ham-bbs/wiki/06%E2%80%90Control-Plans): PTT, frequency control and collision-avoidance plans.
+- [07-Experimental Connected Mode](https://github.com/jezza5400-org/py-ham-bbs/wiki/07%E2%80%90Experimental-Connected-Mode): AGW connected-mode workflow, no-radio validation, and current limitations.
